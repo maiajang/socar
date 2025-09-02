@@ -1,0 +1,466 @@
+@charset "utf-8";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+button {
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+}
+
+/* 공통적인 스타일 */
+body {
+    background-color: #141a24;
+    color: #fff;
+    line-height: 1.5;
+}
+
+.header .inner,
+.footer .inner {
+    max-width: 1536px;
+    width: calc(100% - 96px);
+    margin: 0 auto;
+}
+
+.main .inner {
+    max-width: 1012px;
+    width: calc(100% -96px);
+    margin: 0 auto;
+}
+
+.main .inner h3 {
+    font-size: 37px;
+    margin-bottom: 96px;
+}
+
+.main .inner h3 strong {
+    display: block;
+}
+
+/* header */
+.header {
+    width: 100%;
+    /* 너비설정하니 로고가 떨어짐 */
+    height: 72px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    /* position을 잡으면 로고가 붙음 */
+}
+
+.header .inner {
+    height: 100%;
+    /* 높이 설정 안하면 align-items했을 때 로고 사라짐 */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.header .inner .logo {
+    height: 36px;
+    /* 높이나 너비 둘 중 하나만 주는게 좋음 */
+}
+
+.header .inner .logo a {
+    display: block;
+    /* 로고 사이즈 설정 후 a의 범위가 안맞으므로 맞춰줌 */
+    height: 100%;
+}
+
+.header .inner .logo a img {
+    height: 100%;
+    display: block;
+    /* .svg경우에 삐져나오는 경우가 있어 block걸어줌 */
+}
+
+.header .inner .menu_open {
+    height: 29px;
+}
+
+.header .inner .menu_open img {
+    height: 100%;
+}
+
+.header .inner .nav {
+    display: none;
+}
+
+.header .inner .nav .menu_close {}
+
+.header .inner .nav .menu_close img {}
+
+.header .inner .nav .gnb {}
+
+.header .inner .nav .gnb li {}
+
+.header .inner .nav .gnb li a.depth-01 {}
+
+/* main visual */
+.main_visual {
+    height: 100vh;
+    position: relative;
+}
+
+.main_visual video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.main_visual .text {
+    width: 100%;
+    /* 3)너비를 정해주면 가운데 정렬됨 */
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translate(0, -50%);
+    /* 1)이걸 적용하면 헤더와 포지션이 겹치면서  헤더가 사라짐 z-index! */
+    /* 2)글자가 줄바꿈이 되는 걸 바꾸려면 left 50->0 / translateX -50->0 */
+    text-align: center;
+}
+
+.main_visual .text h2 {
+    font-size: 95px;
+    font-weight: 600;
+}
+
+.main_visual .text p {
+    font-size: 40px;
+    font-weight: 500;
+
+}
+
+.main_visual .visual_btn {
+    /* 1) position absolute쓰면 마진 적용 안됨 */
+    max-width: 1536px;
+    /* 2) 부모가 자리를 만들어 줘야함 */
+    width: calc(100% - 96px);
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: flex-end;
+    /* 3) 우측정렬을 위해 flex와 flex-end*/
+}
+
+.main_visual .visual_btn a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 228px;
+    height: 72px;
+    background-color: #0078FF;
+    border-radius: 10px;
+    line-height: 72px;
+
+
+}
+
+.main_visual .visual_btn a img {
+    width: 18px;
+}
+
+.main_visual .visual_btn a span {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* section-01 */
+.section-01 {
+    padding: 160px 0 96px;
+}
+
+.section-01 .inner {}
+
+.section-01 .inner h3 {
+    font-size: 37px;
+    font-weight: 400;
+}
+
+.section-01 .inner .slides {
+    position: relative;
+}
+
+.section-01 .inner .slides .list {}
+
+.section-01 .inner .slides .list .item {
+    width: 100%;
+    height: 524px;
+    /* 가로세로가 같이 움직이는지 가로만 인지 태블릿 화면 보고 확인하기 */
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    /* 난 이미지에 모서리곡선 적용했는데 */
+    display: none;
+}
+
+.section-01 .inner .slides .list .item.active {
+    display: block;
+
+}
+
+/* 그라데이션-가상요소 선택자 */
+.section-01 .inner .slides .list .item::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: #000000;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 60%);
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.section-01 .inner .slides .list .item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.section-01 .inner .slides .list .item .text {
+    position: absolute;
+    top: 48px;
+    left: 48px;
+}
+
+.section-01 .inner .slides .list .item .text strong {
+    font-size: 33px;
+}
+
+.section-01 .inner .slides .list .item .text p {
+    font-size: 24px;
+
+}
+
+.section-01 .inner .slides .slide_navigation {
+
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+
+}
+
+.section-01 .inner .slides .slide_navigation button {
+    width: 49px;
+    height: 48px;
+    /* 중복되니까 버튼에게 전체 적용하는게 더 나음 */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.section-01 .inner .slides .slide_navigation button img {
+    width: 100%;
+}
+
+.section-01 .inner .slides .slide_navigation .next {
+    right: 30px;
+
+}
+
+.section-01 .inner .slides .slide_navigation .next img {}
+
+.section-01 .inner .slides .slide_navigation .prev {
+    left: 30px;
+}
+
+.section-01 .inner .slides .slide_navigation .prev img {}
+
+/* section-02 */
+.section-02 {
+    padding: 160px 0;
+}
+
+.section-02 .inner {}
+
+.section-02 .inner h3 {}
+
+.section-02 .inner .list {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 36px;
+
+}
+
+.section-02 .inner .list .item {
+    width: 48.22%;
+    border-radius: 10px;
+    overflow: hidden;
+
+
+}
+
+.section-02 .inner .list .item a {
+    display: block;
+    padding-bottom: 132.5%;
+    position: relative;
+    transition: all 0.7s;
+    /* 반응형에 맞게 가로,세로 조절이 같이 됨 */
+}
+
+.section-02 .inner .list .item a::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    /* 안보이는 이유는 포지션때문이므로 z-index! */
+    z-index: 5;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none;
+}
+
+.section-02 .inner .list .item:hover a::before {
+    display: block;
+}
+
+.section-02 .inner .list .item a>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    /* postion absolute는 왜했지? */
+
+}
+
+.section-02 .inner .list .item a .text_wrap {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 32px;
+    /* background-color: #41aa6138;  */
+    /* 차지하는 범위가 어디인지 확인 필요 */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.7s;
+    /* 범위확인해서 너비와 높이 둘 중 하나가 아닌 둘 다에게 범위를 전체로 준 후에 배치가능 */
+}
+
+
+
+.section-02 .inner .list .item a .text_wrap .text {}
+
+.section-02 .inner .list .item a .text_wrap .text strong {
+    font-size: 33px;
+    margin-bottom: 4px;
+
+}
+
+.section-02 .inner .list .item a .text_wrap .text p {
+    font-size: 18px;
+}
+
+.section-02 .inner .list .item a .text_wrap .item_btn {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    transition: all 0.5s;
+}
+
+
+.section-02 .inner .list .item a .text_wrap .item_btn img {}
+
+.section-02 .inner .list .item a .text_wrap img.before {}
+
+.section-02 .inner .list .item a .text_wrap img.after {
+    display: none;
+}
+
+.section-02 .inner .list .item:hover a .text_wrap img.before {
+    display: none;
+}
+
+.section-02 .inner .list .item:hover a .text_wrap img.after {
+    display: block;
+    z-index: 7;
+}
+
+/* section-03 */
+.section-03 {
+    height: 250px;
+    position: relative;
+}
+
+.section-03 a::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    display: block;
+    background-color: #00000050;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.section-03 a>img {
+    width: 100%;
+    height: 100%;
+    object-fit: unset;
+}
+
+.section-03 a .text_wrap {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    /* 원래는 justify를 사용하지만 column방향이므로 align 사용 */
+    /* btn의 부모인 text wrap에게 flex를 적용 */
+}
+
+.section-03 a .text_wrap strong {
+    font-size: 33px;
+}
+
+.section-03 a .text_wrap .btn {
+    /* 너의 위치는 부모님이 정해주실것이다 */
+
+    height: 75px;
+    border-radius: 10px;
+    border: 1px solid white;
+    padding: 0 31px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+
+}
+
+.section-03 a .text_wrap .btn span {
+    font-size: 20px;
+}
+
+.section-03 a .text_wrap .btn img {
+    width: 32px;
+}
